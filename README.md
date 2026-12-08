@@ -41,6 +41,31 @@ The setup script installs uv 0.13.13 in `.runtime/bootstrap/` and uses `requirem
 
 The checkpoint is `Qwen/Qwen2.5-1.5B-Instruct` at `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` on [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306). Both the model and tokenizer come from that revision. The download command fetches the files listed in `config/checkpoint.json`, verifies every SHA-256, and reuses already verified files. It resumes partial downloads. If a partial fails hash verification, remove the specific `.part` file named in the error and run the command again. The model weights have the upstream Apache 2.0 license. This project produced no trained checkpoint. The fixed datasets are checked into `data/`. They can also be regenerated with `python -m src.tasks` using the project Python.
 
+### Download the checkpoint from GitHub Releases
+
+The [checkpoint release](https://github.com/Eillot1031/DASE7506_Final_Project/releases/tag/qwen2.5-1.5b-instruct-989aa7980e4c) mirrors the same upstream revision, including the model weights, tokenizer, and Apache 2.0 license. The default reproduction command fetches the original files from Hugging Face. To use the GitHub mirror, run the following from the repository root after setting up the CUDA environment. The release parts require about 3 GB of temporary space in addition to the extracted checkpoint.
+
+```bash
+source scripts/env.sh
+mirror='https://github.com/Eillot1031/DASE7506_Final_Project/releases/download/qwen2.5-1.5b-instruct-989aa7980e4c'
+mkdir -p .runtime/release-checkpoint .runtime/models/qwen2.5-1.5b-instruct
+(
+    set -euo pipefail
+    cd .runtime/release-checkpoint
+    for asset in SHA256SUMS qwen2.5-1.5b-instruct.part-00.bin qwen2.5-1.5b-instruct.part-01.bin; do
+        curl -fLsS --retry 3 "$mirror/$asset" -o "$asset"
+    done
+    sha256sum -c SHA256SUMS
+    cat qwen2.5-1.5b-instruct.part-00.bin qwen2.5-1.5b-instruct.part-01.bin |
+        tar -xf - -C ../models/qwen2.5-1.5b-instruct
+)
+.venv-cuda/bin/python -m src.cli download
+```
+
+The SHA-256 check validates the release parts before extraction. The final command checks each extracted model and tokenizer file against the pinned upstream manifest.
+
+### Run the terminal demo
+
 For an interactive demo or a free instruction:
 
 ```bash
