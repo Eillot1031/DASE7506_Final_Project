@@ -4,6 +4,27 @@ DASE7506 final research project. We ask how a fixed Qwen2.5-1.5B-Instruct agent'
 
 The experiment runs entirely on a local, in-memory inventory workbench. A task asks the agent to move or label an item, and the write tool requires the opaque ID returned by a lookup. The grader checks the complete final state, including protected objects and fields. The same 60 test tasks (30 moves and 30 labels) appear in all six cells. Development and test tasks have disjoint templates and scene seeds.
 
+## File index
+
+| Source file | What it does |
+| --- | --- |
+| [`src/cli.py`](src/cli.py) | Provides the `download`, `demo`, and `run` commands. |
+| [`src/agent.py`](src/agent.py) | Selects tools for Full, BM25 Top-4, and Oracle Top-4, then runs the bounded JSON tool-calling loop. |
+| [`src/bench.py`](src/bench.py) | Defines the 8- and 16-tool workbench catalogs, validates tool arguments, and implements state changes. |
+| [`src/model.py`](src/model.py) | Downloads and checks the pinned Qwen files, runs local inference, and counts model input tokens. |
+| [`src/tasks.py`](src/tasks.py) | Generates and loads the fixed tasks and grades the final workbench state against each task's target. |
+| [`src/analyze.py`](src/analyze.py) | Replays saved trajectories and regenerates the metrics, table, and figure without running model inference. |
+
+| Configuration or reproduction file | What it contains |
+| --- | --- |
+| [`config/experiment.json`](config/experiment.json) | Model revision, catalog sizes, selection methods, BM25 parameters, decoding budget, batch size, and seed. |
+| [`config/checkpoint.json`](config/checkpoint.json) | Exact model and tokenizer revision, required files, and SHA-256 checksums. |
+| [`config/cuda-wheels.txt`](config/cuda-wheels.txt) | Pinned download URLs and hashes for the cuBLAS and cuDNN wheels. |
+| [`requirements-cuda.lock`](requirements-cuda.lock), [`requirements-cpu.lock`](requirements-cpu.lock) | Exact dependency versions for the CUDA and CPU environments. |
+| [`scripts/env.sh`](scripts/env.sh), [`scripts/setup.sh`](scripts/setup.sh), [`scripts/reproduce.sh`](scripts/reproduce.sh) | Set project-local paths, install locked dependencies, and run full reproduction from one command. |
+| [`data/dev.jsonl`](data/dev.jsonl), [`data/test.jsonl`](data/test.jsonl) | The 12 development and 60 formal test tasks, with initial states and grading targets. |
+| [`results/formal_trajectories.jsonl.gz`](results/formal_trajectories.jsonl.gz) | All 360 formal trajectories used to recompute the reported results. |
+
 ## Formal GPU results
 
 | Catalog | Method | State success | Both tools recalled | Mean input tokens |
