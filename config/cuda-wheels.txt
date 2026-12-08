@@ -1,0 +1,2 @@
+3f0e05e7293598cf61933258b73e66a160c27d59c4422670bf0b79348c04be44 https://files.pythonhosted.org/packages/82/df/4b01f10069e23c641f116c62fc31e31e8dc361a153175d81561d15c8143b/nvidia_cublas_cu12-12.8.3.14-py3-none-manylinux_2_27_x86_64.whl
+6d011159a158f3cfc47bf851aea79e31bcff60d530b70ef70474c84cac484d07 https://files.pythonhosted.org/packages/25/dc/dc825c4b1c83b538e207e34f48f86063c88deaa35d46c651c7c181364ba2/nvidia_cudnn_cu12-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl

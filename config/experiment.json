@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "sizes": [8, 16],
+  "methods": ["full", "bm25", "oracle"],
+  "top_k": 4,
+  "k1": 1.2,
+  "b": 0.75,
+  "max_steps": 6,
+  "max_new_tokens": 72,
+  "batch_size": 10,
+  "seed": 7506
+}

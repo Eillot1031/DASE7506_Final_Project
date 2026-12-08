@@ -1,0 +1,11 @@
+{
+  "elapsed_scope": "Process launch through model loading and formal inference, excluding setup, weight download, and log analysis",
+  "new_trajectories": 360,
+  "wall_seconds": 207.683,
+  "inference_loop_seconds": 204.9,
+  "peak_torch_allocated_cuda_mib": 3893,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "precision": "torch.bfloat16",
+  "driver": "580.178.04",
+  "started_at_local": "2026-12-08T02:19:59+09:00"
+}
